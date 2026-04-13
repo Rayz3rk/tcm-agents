@@ -1,0 +1,91 @@
+# 模型配置文件 - TCM Agent
+
+# 当前激活的模型配置（从以下选项中选择一个）
+active_model: "evolink"
+
+# 模型配置列表
+models:
+  # OpenRouter 配置
+  openrouter:
+    provider: "openrouter"
+    model_name: "minimax/minimax-m2.5:free"
+    api_key_env: "OPENROUTER_API_KEY"
+    temperature: 0.3
+    # 可选：自定义 base_url（用于代理或特殊配置）
+    # base_url: "https://openrouter.ai/api/v1"
+
+  # Anthropic Claude 配置
+  anthropic:
+    provider: "anthropic"
+    model_name: "claude-3-5-sonnet-20241022"
+    api_key_env: "ANTHROPIC_API_KEY"
+    temperature: 0.3
+
+  # OpenAI 配置
+  openai:
+    provider: "openai"
+    model_name: "gpt-4o"
+    api_key_env: "OPENAI_API_KEY"
+    temperature: 0.3
+
+  # Google Gemini 配置
+  google:
+    provider: "google-genai"
+    model_name: "gemini-2.0-flash"
+    api_key_env: "GOOGLE_API_KEY"
+    temperature: 0.3
+
+  # Evolink 中转站配置（通过兼容 OpenAI 接口）
+  evolink:
+    provider: "openai"
+    model_name: "gemini-2.5-flash-lite"
+    api_key_env: "EVOLINK_API_KEY"
+    base_url: "https://api.evolink.ai/v1"
+    temperature: 0.3
+
+  # 本地部署模型（如 Ollama）
+  ollama:
+    provider: "ollama"
+    model_name: "qwen2.5:72b"
+    base_url: "http://localhost:11434"
+    temperature: 0.3
+    # Ollama 通常不需要 API Key
+    api_key_env: ""
+
+  # DeepSeek 配置（官方 API）
+  deepseek:
+    provider: "openai"
+    model_name: "deepseek-chat"
+    api_key_env: "DEEPSEEK_API_KEY"
+    base_url: "https://api.deepseek.com/v1"
+    temperature: 0.3
+
+  # 阿里云 Qwen 配置（DashScope）
+  qwen:
+    provider: "openai"
+    model_name: "qwen-max"
+    api_key_env: "QWEN_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    temperature: 0.3
+
+  # 硅基流动 SiliconFlow 配置
+  siliconflow:
+    provider: "openai"
+    model_name: "Qwen/Qwen3-VL-235B-A22B-Thinking"
+    api_key_env: "SILICONFLOW_API_KEY"
+    base_url: "https://api.siliconflow.cn/v1"
+    temperature: 0.3
+
+# 子代理模型配置（可以为不同子代理指定不同模型）
+subagent_models:
+  dialectical-agent: "siliconflow"  # 辨证分析专家
+  prescription-agent: "deepseek"  # 处方建议专家
+  health-report-agent: "evolink"  # 健康报告专家
+
+# 推理模型配置（用于 tcm_tools.py 中的内部推理）
+reasoning_model:
+  provider: "openai"
+  model_name: "gemini-2.5-flash-lite"
+  api_key_env: "EVOLINK_API_KEY"
+  base_url: "https://api.evolink.ai/v1"
+  temperature: 0

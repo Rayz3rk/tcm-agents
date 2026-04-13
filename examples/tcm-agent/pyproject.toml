@@ -1,0 +1,37 @@
+[project]
+name = "tcm-agent"
+version = "0.1.0"
+description = "TCM Multi-Agent System based on Deep Agents"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "deepagents",
+    "pyyaml",
+    "python-dotenv",
+    "httpx>=0.28.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+    "python-multipart>=0.0.9",
+    "pillow>=10.0.0",
+]
+
+# 可选依赖 - 根据需要安装对应的模型提供商
+[project.optional-dependencies]
+openrouter = ["langchain-openrouter"]
+anthropic = ["langchain-anthropic"]
+openai = ["langchain-openai"]
+google = ["langchain-google-genai"]
+ollama = ["langchain-ollama"]
+deepseek = ["langchain-deepseek"]
+qwen = ["langchain-qwen"]
+siliconflow = ["langchain-siliconflow"]
+all-providers = [
+    "langchain-openrouter",
+    "langchain-anthropic",
+    "langchain-openai",
+    "langchain-google-genai",
+    "langchain-ollama",
+    "langchain-deepseek",
+    "langchain-qwen",
+    "langchain-siliconflow",
+]
